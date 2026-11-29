@@ -11,13 +11,12 @@ class Solution {
         int duplicateVal = 0;
         for(right=0; right<k; right++){
             if(freq.containsKey(nums[right])){
-                
                 duplicateVal++;
             }
             freq.put(nums[right], freq.getOrDefault(nums[right], 0)+1);
             currSum += nums[right];
         }
-        if(duplicateVal < 1){
+        if(duplicateVal == 0){
             maxSum = Math.max(currSum, maxSum);
         }
         
@@ -33,7 +32,7 @@ class Solution {
             currSum += nums[right];
 
             if(!freq.containsKey(nums[right])){
-                if(duplicateVal < 1){
+                if(duplicateVal == 0){
                     maxSum = Math.max(maxSum, currSum);
                    
                 }
