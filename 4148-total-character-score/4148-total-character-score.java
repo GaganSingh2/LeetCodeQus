@@ -9,7 +9,7 @@ class Solution {
         int totalCnt = 0;
         for(int i=0; i<limits.length; i++){
             char ch = chars.charAt(i);
-            int currIdx = (char)(ch - '0')-49;
+            int currIdx = (char)(ch - '0')-49; //to find the correct character index in freq array 
             if(limits[i]>freq[currIdx]){
                 totalCnt += freq[currIdx];
             }
