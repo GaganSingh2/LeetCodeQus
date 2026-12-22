@@ -10,12 +10,10 @@ class Solution {
             }
         }
         int minCnt = 0;
-        if(cntDistinctChars == k){
+        if(cntDistinctChars <= k){
             return 0;
         }
-        else if(cntDistinctChars <= k){
-            return 0;
-        }
+        
         else{
             Arrays.sort(freq);
             int idx = 0;
