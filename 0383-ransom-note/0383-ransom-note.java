@@ -1,0 +1,24 @@
+class Solution {
+    public boolean canConstruct(String ransomNote, String magazine) {
+        int freq[] = new int[26];
+        for(int i=0; i<ransomNote.length(); i++){
+            char ch = ransomNote.charAt(i);
+            freq[ch - 'a']++;
+        }
+
+        for(int i=0; i<magazine.length(); i++){
+            char ch = magazine.charAt(i);
+            int idx = (char)(ch - '0')-49;
+            if(freq[idx] >= 1){
+                freq[idx]--;
+            }
+        }
+
+        for(int i=0; i<freq.length; i++){
+            if(freq[i]>0){
+                return false;
+            }
+        }
+        return true;
+    }
+}
