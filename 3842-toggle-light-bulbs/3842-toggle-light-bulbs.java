@@ -1,19 +1,18 @@
 class Solution {
     public List<Integer> toggleLightBulbs(List<Integer> bulbs) {
 
-        boolean track[] = new boolean[101];
+        boolean flag[] = new boolean[101];
         for(int bulb: bulbs){
-            track[bulb] = !track[bulb];
+            flag[bulb] = !flag[bulb];
         }
 
-        List<Integer> result = new ArrayList<Integer>();
+        List<Integer> res = new ArrayList<>();
         for(int i=1; i<=100; i++){
-            if(track[i]){
-                result.add(i);
+            if(flag[i]){
+                res.add(i);
             }
         }
-        
-        return result;
+        return res;
 
 
         // HashMap<Integer,Integer> freq = new HashMap<>();
